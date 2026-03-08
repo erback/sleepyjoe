@@ -1,0 +1,28 @@
+services:
+  hyde:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      # Mount source directories for live editing
+      - ./_posts:/app/_posts
+      - ./_pages:/app/_pages
+      - ./_media:/app/_media
+      - ./config:/app/config
+      - ./.env:/app/.env
+      # Mount output directory
+      - ./_site:/app/_site
+    environment:
+      - HYDE_SERVER_DASHBOARD=enabled
+    command: php hyde serve --host=0.0.0.0
+    stdin_open: true
+    tty: true
+
+  # Service for building the site (run once)
+  build:
+    build: .
+    volumes:
+      - .:/app
+    command: php hyde build
+    profiles:
+      - tools

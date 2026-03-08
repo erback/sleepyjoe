@@ -1,0 +1,7 @@
+_site/
+.git/
+.env
+node_modules/
+vendor/
+*.log
+.DS_Store
